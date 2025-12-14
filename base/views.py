@@ -60,7 +60,15 @@ def registerPage(request):
             login(request, user)
             return redirect('home')
         else:
-            messages.error(request, 'An error occured during registration')
+            messages.error(request, 'An error occurred during registration')
+
+            # Isse kar de (exact errors dikhega)
+            for field, errors in form.errors.items():
+                for error in errors:
+                    messages.error(request, f"{field}: {error}")
+            messages.error(request, "Please correct the errors above.")
+
+            #messages.error(request, 'An error occured during registration')
 
     return render(request, 'base/login_register.html', {'form': form})
 
