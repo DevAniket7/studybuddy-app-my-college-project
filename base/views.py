@@ -62,7 +62,6 @@ def registerPage(request):
         else:
             messages.error(request, 'An error occurred during registration')
 
-            # Isse kar de (exact errors dikhega)
             for field, errors in form.errors.items():
                 for error in errors:
                     messages.error(request, f"{field}: {error}")
